@@ -35,7 +35,6 @@ MonitorEntry.css = `
   font-size: 0.9rem;
   text-decoration: none;
   transition: all 0.2s ease;
-  margin-left: auto; /* Push to right if in flex */
 }
 
 .monitor-entry:hover {

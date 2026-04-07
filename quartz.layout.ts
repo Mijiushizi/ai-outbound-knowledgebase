@@ -28,38 +28,28 @@ export const defaultContentPageLayout: PageLayout = {
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.MonitorEntry() },
-        { Component: Component.Darkmode() },
-        { Component: Component.ReaderMode() },
-      ],
+    Component.Search(),
+    Component.Darkmode(),
+    Component.MonitorEntry(),
+    Component.Explorer({
+      title: "业务资源目录",
+      useSavedState: true,
+      sortFn: (a, b) => {
+        // 文件夹按照名称排序 (01-, 02-等)
+        return a.displayName.localeCompare(b.displayName)
+      },
+      mapFn: (node) => {
+        // 移除前面的数字前缀，例如 "01-话术管理" -> "话术管理"
+        if (node.displayName) {
+          node.displayName = node.displayName.replace(/^\d+-/, "")
+        }
+      },
+      filterFn: (node) => {
+        // 过滤掉不想在左侧导航展示的目录
+        const excludeDirs = ["tags", "assets", "monitor"]
+        return !excludeDirs.includes(node.slugSegment)
+      },
     }),
-    Component.DesktopOnly(
-      Component.Explorer({
-        title: "业务资源目录",
-        useSavedState: true,
-        sortFn: (a, b) => {
-          // 文件夹按照名称排序 (01-, 02-等)
-          return a.displayName.localeCompare(b.displayName)
-        },
-        mapFn: (node) => {
-          // 移除前面的数字前缀，例如 "01-话术管理" -> "话术管理"
-          if (node.displayName) {
-            node.displayName = node.displayName.replace(/^\d+-/, "")
-          }
-        },
-        filterFn: (node) => {
-          // 过滤掉不想在左侧导航展示的目录
-          const excludeDirs = ["tags", "assets", "monitor"]
-          return !excludeDirs.includes(node.slugSegment)
-        },
-      }),
-    ),
     Component.DesktopOnly(Component.DataStats()),
   ],
   right: [
@@ -75,37 +65,28 @@ export const defaultListPageLayout: PageLayout = {
   left: [
     Component.PageTitle(),
     Component.MobileOnly(Component.Spacer()),
-    Component.Flex({
-      components: [
-        {
-          Component: Component.Search(),
-          grow: true,
-        },
-        { Component: Component.MonitorEntry() },
-        { Component: Component.Darkmode() },
-      ],
+    Component.Search(),
+    Component.Darkmode(),
+    Component.MonitorEntry(),
+    Component.Explorer({
+      title: "资源管理器",
+      useSavedState: true,
+      sortFn: (a, b) => {
+        // 文件夹按照名称排序 (01-, 02-等)
+        return a.displayName.localeCompare(b.displayName)
+      },
+      mapFn: (node) => {
+        // 移除前面的数字前缀，例如 "01-话术管理" -> "话术管理"
+        if (node.displayName) {
+          node.displayName = node.displayName.replace(/^\d+-/, "")
+        }
+      },
+      filterFn: (node) => {
+        // 过滤掉不想在左侧导航展示的目录
+        const excludeDirs = ["tags", "assets", "monitor"]
+        return !excludeDirs.includes(node.slugSegment)
+      },
     }),
-    Component.DesktopOnly(
-      Component.Explorer({
-        title: "资源管理器",
-        useSavedState: true,
-        sortFn: (a, b) => {
-          // 文件夹按照名称排序 (01-, 02-等)
-          return a.displayName.localeCompare(b.displayName)
-        },
-        mapFn: (node) => {
-          // 移除前面的数字前缀，例如 "01-话术管理" -> "话术管理"
-          if (node.displayName) {
-            node.displayName = node.displayName.replace(/^\d+-/, "")
-          }
-        },
-        filterFn: (node) => {
-          // 过滤掉不想在左侧导航展示的目录
-          const excludeDirs = ["tags", "assets", "monitor"]
-          return !excludeDirs.includes(node.slugSegment)
-        },
-      }),
-    ),
     Component.DesktopOnly(Component.DataStats()),
   ],
   right: [],

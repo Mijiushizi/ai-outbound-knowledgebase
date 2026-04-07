@@ -1,5 +1,7 @@
 # AI 外呼实战知识库 (AI Outbound Knowledgebase)
 
+🔗 **线上知识库访问地址：[https://Mijiushizi.github.io/ai-outbound-knowledgebase/](https://Mijiushizi.github.io/ai-outbound-knowledgebase/)**
+
 本项目是一个基于 [Quartz](https://quartz.jzhao.xyz/) 构建的静态知识库系统，专为 AI 外呼项目设计。系统集成了话术管理、数字员工配置、培训录音解析以及监控调度大盘等核心模块。
 
 ---
