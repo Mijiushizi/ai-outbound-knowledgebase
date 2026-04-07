@@ -23,32 +23,32 @@ const config: QuartzConfig = {
       fontOrigin: "googleFonts",
       cdnCaching: true,
       typography: {
-        header: "Schibsted Grotesk",
-        body: "Source Sans Pro",
-        code: "IBM Plex Mono",
+        header: "Noto Serif SC", // 匹配竞品的衬线字体风格
+        body: "DM Sans", // 匹配竞品的无衬线字体风格
+        code: "JetBrains Mono",
       },
       colors: {
         lightMode: {
-          light: "#faf8f8",
-          lightgray: "#e5e5e5",
-          gray: "#b8b8b8",
-          darkgray: "#4e4e4e",
-          dark: "#2b2b2b",
-          secondary: "#284b63",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#fff23688",
+          light: "#FAF7F2", // --bg 暖白色背景
+          lightgray: "#E0D6C8", // --border 边框颜色
+          gray: "#6B6560", // --text2 次要文本颜色
+          darkgray: "#1B1B18", // --text 主要文本颜色
+          dark: "#1A2332", // --navy 深海军蓝 (用于标题等)
+          secondary: "#B8860B", // --gold 金色 (主强调色)
+          tertiary: "#D4A843", // --gold-light 浅金色 (次强调色)
+          highlight: "rgba(184, 134, 11, 0.12)", // --gold-glow 金色高亮背景
+          textHighlight: "rgba(184, 134, 11, 0.2)", // 文本高亮
         },
         darkMode: {
-          light: "#161618",
-          lightgray: "#393639",
-          gray: "#646464",
-          darkgray: "#d4d4d4",
-          dark: "#ebebec",
-          secondary: "#7b97aa",
-          tertiary: "#84a59d",
-          highlight: "rgba(143, 159, 169, 0.15)",
-          textHighlight: "#b3aa0288",
+          light: "#1A2332", // --navy 深海军蓝背景
+          lightgray: "#2C3E50", // --navy-light 边框颜色
+          gray: "#cbd5e1", // 侧边栏文字颜色
+          darkgray: "#FAF7F2", // 主要文本颜色 (反转)
+          dark: "#FFFFFF", // 标题颜色 (反转)
+          secondary: "#D4A843", // --gold-light 在暗色下使用浅金
+          tertiary: "#B8860B", // --gold 暗色下次强调色
+          highlight: "rgba(212, 168, 67, 0.15)", // 暗色高亮背景
+          textHighlight: "rgba(212, 168, 67, 0.2)", // 暗色文本高亮
         },
       },
     },

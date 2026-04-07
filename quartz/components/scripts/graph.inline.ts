@@ -198,6 +198,8 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     const isCurrent = d.id === slug
     if (isCurrent) {
       return computedStyleMap["--secondary"]
+    } else if (d.tags?.includes("话术") || d.tags?.includes("AI-Sales")) {
+      return computedStyleMap["--secondary"]
     } else if (visited.has(d.id) || d.id.startsWith("tags/")) {
       return computedStyleMap["--tertiary"]
     } else {
@@ -209,7 +211,11 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     const numLinks = graphData.links.filter(
       (l) => l.source.id === d.id || l.target.id === d.id,
     ).length
-    return 2 + Math.sqrt(numLinks)
+    let baseRadius = 2 + Math.sqrt(numLinks)
+    if (d.tags?.includes("话术") || d.tags?.includes("AI-Sales")) {
+      baseRadius *= 1.5 // 放大核心话术节点
+    }
+    return baseRadius
   }
 
   let hoveredNodeId: string | null = null
